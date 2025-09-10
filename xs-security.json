@@ -1,0 +1,36 @@
+{
+  "xsappname": "training",
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "http://*.localhost:4004/**",
+      "https://*.hana.ondemand.com/**",
+      "https://*.applicationstudio.cloud.sap/**",
+      "https://oauth.pstmn.io/v1/browser-callback" 
+  ]
+  },  
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Viewer",
+      "description": "Viewer"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "Viewer Role",
+      "scope-references": ["$XSAPPNAME.Viewer"]
+    }
+  ]
+  ,
+  "role-collections":[
+    {
+      "name": "training_viewer",
+      "description":"Viewing Access",
+      "role-template-references":[
+        "$XSAPPNAME.Viewer"
+      ]
+
+    }
+  ]
+}

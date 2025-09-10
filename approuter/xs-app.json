@@ -1,0 +1,50 @@
+{
+  "welcomeFile": "index.html",
+  "authenticationMethod": "route",
+  "logout": {
+    "logoutEndpoint": "/logout"
+  },
+  "routes": [
+    {
+      "source": "^/api/test-connection/?$",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Viewer",
+      "destination": "python_runner",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/api/assistants/?$",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Viewer",
+      "destination": "python_runner",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/api/assistants/(.+)$",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Viewer",
+      "destination": "python_runner",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/api/threads/?$",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Viewer",
+      "destination": "python_runner",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/api/chat/?$",
+      "authenticationType": "xsuaa",
+      "scope": "$XSAPPNAME.Viewer",
+      "destination": "python_runner",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "localDir": "resources",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}

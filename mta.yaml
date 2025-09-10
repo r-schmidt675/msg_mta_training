@@ -1,0 +1,67 @@
+ID: mta_training
+_schema-version: '3.1'
+version: 0.0.2
+parameters:
+  enable-parallel-deployments: true
+
+modules:
+  - name: approuter
+    type: html5
+    path: approuter
+    parameters:
+      disk-quota: 250M
+      memory: 250M    
+    requires:
+      - name: training-uaa
+      - name: python_runner
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: python_runner
+          url: '~{url}'
+          timeout: 700000
+
+  - name: python_module
+    type: python
+    path: python_service
+    build-parameters:
+      memory: 250M
+      disk_quota: 350M
+    requires:
+    - name: training-uaa
+    - name: TRAINING_HDI
+    provides:
+    - name: python_runner
+      properties: 
+        url: '${default-url}'
+    parameters:
+      register-service-url: true
+      service-name: python_service
+      service-url: '${default-url}'
+      buildpack: python_buildpack
+
+  - name: db-deployer
+    type: hdb
+    path: db
+    parameters:
+      memory: 50M
+      disk-quota: 150M
+      buildpack: nodejs_buildpack
+      no-start: true          
+    requires:
+      - name: TRAINING_HDI
+
+          
+resources:
+  - name: training-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service-plan: application
+      service: xsuaa
+      path: xs-security.json
+  - name: TRAINING_HDI
+    type: com.sap.xs.hdi-container
+    parameters:
+      service-plan: hdi-shared
+      service-name: TRAINING_HDI
+      service-tags: ["hana"]
